@@ -1,48 +1,81 @@
-﻿using System;
+﻿namespace StoreDAL.Repository;
+
+using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using StoreDAL.Data;
 using StoreDAL.Entities;
 using StoreDAL.Interfaces;
 
-namespace StoreDAL.Repository
+public class CustomerOrderRepository : AbstractRepository, ICustomerOrderRepository
 {
-    public class CustomerOrderRepository : ICustomerOrderRepository
+    private readonly DbSet<CustomerOrder> dbSet;
+
+    public CustomerOrderRepository(StoreDbContext context)
+        : base(context)
     {
-        public void Add(CustomerOrder entity)
-        {
-            throw new NotImplementedException();
-        }
+        ArgumentNullException.ThrowIfNull(context);
+        this.dbSet = context.Set<CustomerOrder>();
+    }
 
-        public void Delete(CustomerOrder entity)
-        {
-            throw new NotImplementedException();
-        }
+    public void Add(CustomerOrder entity)
+    {
+        this.dbSet.Add(entity);
+        this.context.SaveChanges();
+    }
 
-        public void DeleteById(int id)
-        {
-            throw new NotImplementedException();
-        }
+    public void Delete(CustomerOrder entity)
+    {
+        this.dbSet.Remove(entity);
+        this.context.SaveChanges();
+    }
 
-        public IEnumerable<CustomerOrder> GetAll()
+    public void DeleteById(int id)
+    {
+        var entity = this.dbSet.Find(id);
+        if (entity != null)
         {
-            throw new NotImplementedException();
+            this.dbSet.Remove(entity);
+            this.context.SaveChanges();
         }
+    }
 
-        public IEnumerable<CustomerOrder> GetAll(int pageNumber, int rowCount)
-        {
-            throw new NotImplementedException();
-        }
+    public IEnumerable<CustomerOrder> GetAll()
+    {
+        return this.dbSet
+            .Include(o => o.State)
+            .Include(o => o.User)
+            .Include(o => o.Details)
+            .ThenInclude(d => d.Product)
+            .ToList();
+    }
 
-        public CustomerOrder GetById(int id)
-        {
-            throw new NotImplementedException();
-        }
+    public IEnumerable<CustomerOrder> GetAll(int pageNumber, int rowCount)
+    {
+        return this.dbSet
+            .Include(o => o.State)
+            .Include(o => o.User)
+            .Include(o => o.Details)
+            .ThenInclude(d => d.Product)
+            .Skip((pageNumber - 1) * rowCount)
+            .Take(rowCount)
+            .ToList();
+    }
 
-        public void Update(CustomerOrder entity)
-        {
-            throw new NotImplementedException();
-        }
+    public CustomerOrder GetById(int id)
+    {
+        return this.dbSet
+            .Include(o => o.State)
+            .Include(o => o.User)
+            .Include(o => o.Details)
+            .ThenInclude(d => d.Product)
+            .FirstOrDefault(o => o.Id == id);
+    }
+
+    public void Update(CustomerOrder entity)
+    {
+        this.context.Entry(entity).State = EntityState.Modified;
+        this.context.SaveChanges();
     }
 }

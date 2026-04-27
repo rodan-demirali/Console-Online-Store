@@ -1,6 +1,7 @@
 ﻿namespace StoreDAL.Data.InitDataFactory;
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -31,17 +32,17 @@ public class TestDataFactory : AbstractDataFactory
 
     public override CustomerOrder[] GetCustomerOrderData()
     {
-        return Array.Empty<CustomerOrder>();
+        return new[] { new CustomerOrder(1, DateTime.Now.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture), 2, 1) };
     }
 
     public override Manufacturer[] GetManufacturerData()
     {
-        return Array.Empty<Manufacturer>();
+        return new[] { new Manufacturer(1, "Generic Manufacturer") };
     }
 
     public override OrderDetail[] GetOrderDetailData()
     {
-        return Array.Empty<OrderDetail>();
+        return new[] { new OrderDetail(1, 1, 1, 99.99m, 1) };
     }
 
     public override OrderState[] GetOrderStateData()
@@ -61,17 +62,21 @@ public class TestDataFactory : AbstractDataFactory
 
     public override Product[] GetProductData()
     {
-        return Array.Empty<Product>();
+        return new[] { new Product(1, 1, 1, "A great test product", 99.99m) };
     }
 
     public override ProductTitle[] GetProductTitleData()
     {
-        return Array.Empty<ProductTitle>();
+        return new[] { new ProductTitle(1, "Standard Product", 1) };
     }
 
     public override User[] GetUserData()
     {
-        return Array.Empty<User>();
+        return new[]
+        {
+            new User(1, "Admin", "Admin", "admin", "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918", 1),
+            new User(2, "Test", "User", "user", "04f8996da763b7a969b1028ee3007569eaf3a635486ddab211d512c85b9df8fb", 2),
+        };
     }
 
     public override UserRole[] GetUserRoleData()

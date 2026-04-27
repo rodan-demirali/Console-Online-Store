@@ -2,13 +2,10 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using StoreDAL.Data;
 using StoreDAL.Entities;
 using StoreDAL.Interfaces;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 public class UserRoleRepository : AbstractRepository, IUserRoleRepository
 {
@@ -29,7 +26,8 @@ public class UserRoleRepository : AbstractRepository, IUserRoleRepository
 
     public void Delete(UserRole entity)
     {
-        throw new NotImplementedException();
+        this.dbSet.Remove(entity);
+        this.context.SaveChanges();
     }
 
     public void DeleteById(int id)
@@ -49,7 +47,9 @@ public class UserRoleRepository : AbstractRepository, IUserRoleRepository
 
     public IEnumerable<UserRole> GetAll(int pageNumber, int rowCount)
     {
-        throw new NotImplementedException();
+        return this.dbSet.Skip((pageNumber - 1) * rowCount)
+                         .Take(rowCount)
+                         .ToList();
     }
 
     public UserRole GetById(int id)
@@ -59,6 +59,7 @@ public class UserRoleRepository : AbstractRepository, IUserRoleRepository
 
     public void Update(UserRole entity)
     {
-        throw new NotImplementedException();
+        this.dbSet.Update(entity);
+        this.context.SaveChanges();
     }
 }

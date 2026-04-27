@@ -33,7 +33,6 @@ public class AdminContextMenuHandler : ContextMenuHandler
         int id = int.Parse(Console.ReadLine() !, CultureInfo.InvariantCulture);
         var record = this.readModel();
 
-        // TODO
         this.service.Update(record);
     }
 

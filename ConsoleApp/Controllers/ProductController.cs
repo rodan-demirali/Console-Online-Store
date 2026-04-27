@@ -1,9 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Globalization;
+using ConsoleApp.Handlers.ContextMenuHandlers;
+using ConsoleApp.Helpers;
 using ConsoleApp1;
+using ConsoleMenu;
+using StoreBLL.Services;
 using StoreDAL.Data;
 
 namespace ConsoleApp.Controllers
@@ -12,89 +12,83 @@ namespace ConsoleApp.Controllers
     {
         private static StoreDbContext context = UserMenuController.Context;
 
-        public static void AddProduct()
-        {
-            throw new NotImplementedException();
-        }
+        public static void AddProduct() => new ProductService(context).Add(InputHelper.ReadProductModel());
 
-        public static void UpdateProduct()
-        {
-            throw new NotImplementedException();
-        }
+        public static void UpdateProduct() => new ProductService(context).Update(InputHelper.ReadProductModel());
 
         public static void DeleteProduct()
         {
-            throw new NotImplementedException();
+            Console.WriteLine("Input Product ID to delete:");
+            int id = int.Parse(Console.ReadLine() !, CultureInfo.InvariantCulture);
+            new ProductService(context).Delete(id);
         }
 
         public static void ShowProduct()
         {
-            throw new NotImplementedException();
+            Console.WriteLine("Input Product ID to show:");
+            int id = int.Parse(Console.ReadLine() !, CultureInfo.InvariantCulture);
+            Console.WriteLine(new ProductService(context).GetById(id));
         }
 
         public static void ShowAllProducts()
         {
-            throw new NotImplementedException();
+            var service = new ProductService(context);
+            var menu = new ContextMenu(new AdminContextMenuHandler(service, () => InputHelper.ReadProductModel()), service.GetAll);
+            menu.Run();
         }
 
-        public static void AddCategory()
-        {
-            throw new NotImplementedException();
-        }
+        public static void AddCategory() => new CategoryService(context).Add(InputHelper.ReadCategoryModel());
 
-        public static void UpdateCategory()
-        {
-            throw new NotImplementedException();
-        }
+        public static void UpdateCategory() => new CategoryService(context).Update(InputHelper.ReadCategoryModel());
 
         public static void DeleteCategory()
         {
-            throw new NotImplementedException();
+            Console.WriteLine("Input Category ID to delete:");
+            int id = int.Parse(Console.ReadLine() !, CultureInfo.InvariantCulture);
+            new CategoryService(context).Delete(id);
         }
 
         public static void ShowAllCategories()
         {
-            throw new NotImplementedException();
+            var service = new CategoryService(context);
+            var menu = new ContextMenu(new AdminContextMenuHandler(service, () => InputHelper.ReadCategoryModel()), service.GetAll);
+            menu.Run();
         }
 
-        public static void AddProductTitle()
-        {
-            throw new NotImplementedException();
-        }
+        public static void AddProductTitle() => new ProductTitleService(context).Add(InputHelper.ReadProductTitleModel());
 
-        public static void UpdateProductTitle()
-        {
-            throw new NotImplementedException();
-        }
+        public static void UpdateProductTitle() => new ProductTitleService(context).Update(InputHelper.ReadProductTitleModel());
 
         public static void DeleteProductTitle()
         {
-            throw new NotImplementedException();
+            Console.WriteLine("Input Product Title ID to delete:");
+            int id = int.Parse(Console.ReadLine() !, CultureInfo.InvariantCulture);
+            new ProductTitleService(context).Delete(id);
         }
 
         public static void ShowAllProductTitles()
         {
-            throw new NotImplementedException();
+            var service = new ProductTitleService(context);
+            var menu = new ContextMenu(new AdminContextMenuHandler(service, () => InputHelper.ReadProductTitleModel()), service.GetAll);
+            menu.Run();
         }
 
-        public static void AddManufacturer()
-        {
-            throw new NotImplementedException();
-        }
+        public static void AddManufacturer() => new ManufacturerService(context).Add(InputHelper.ReadManufacturerModel());
 
-        public static void UpdateManufacturer()
-        {
-            throw new NotImplementedException();
-        }
+        public static void UpdateManufacturer() => new ManufacturerService(context).Update(InputHelper.ReadManufacturerModel());
 
         public static void DeleteManufacturer()
         {
-            throw new NotImplementedException();
+            Console.WriteLine("Input Manufacturer ID to delete:");
+            int id = int.Parse(Console.ReadLine() !, CultureInfo.InvariantCulture);
+            new ManufacturerService(context).Delete(id);
         }
 
         public static void ShowAllManufacturers()
         {
-            throw new NotImplementedException();
+            var service = new ManufacturerService(context);
+            var menu = new ContextMenu(new AdminContextMenuHandler(service, () => InputHelper.ReadManufacturerModel()), service.GetAll);
+            menu.Run();
         }
     }
 }

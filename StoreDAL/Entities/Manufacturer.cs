@@ -17,6 +17,6 @@ public class Manufacturer : BaseEntity
         this.Name = name;
     }
 
-    // ToDo: add atribute here
+    [Column("manufacturer_name")]
     public string Name { get; set; }
 }

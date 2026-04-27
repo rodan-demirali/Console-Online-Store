@@ -1,48 +1,70 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using Microsoft.EntityFrameworkCore;
+using StoreDAL.Data;
 using StoreDAL.Entities;
 using StoreDAL.Interfaces;
 
 namespace StoreDAL.Repository
 {
-    public class OrderDetailRepository : IOrderDetailRepository
+    public class OrderDetailRepository : AbstractRepository, IOrderDetailRepository
     {
+        private readonly DbSet<OrderDetail> dbSet;
+
+        public OrderDetailRepository(StoreDbContext context)
+            : base(context)
+        {
+            ArgumentNullException.ThrowIfNull(context);
+            this.dbSet = context.Set<OrderDetail>();
+        }
+
         public void Add(OrderDetail entity)
         {
-            throw new NotImplementedException();
+            this.dbSet.Add(entity);
+            this.context.SaveChanges();
         }
 
         public void Delete(OrderDetail entity)
         {
-            throw new NotImplementedException();
+            this.dbSet.Remove(entity);
+            this.context.SaveChanges();
         }
 
         public void DeleteById(int id)
         {
-            throw new NotImplementedException();
+            var entity = this.dbSet.Find(id);
+            if (entity != null)
+            {
+                this.dbSet.Remove(entity);
+                this.context.SaveChanges();
+            }
         }
 
         public IEnumerable<OrderDetail> GetAll()
         {
-            throw new NotImplementedException();
+            return this.dbSet.Include(od => od.Product)
+                             .Include(od => od.Order)
+                             .ToList();
         }
 
         public IEnumerable<OrderDetail> GetAll(int pageNumber, int rowCount)
         {
-            throw new NotImplementedException();
+            return this.dbSet.Include(od => od.Product)
+                             .Include(od => od.Order)
+                             .Skip((pageNumber - 1) * rowCount)
+                             .Take(rowCount)
+                             .ToList();
         }
 
         public OrderDetail GetById(int id)
         {
-            throw new NotImplementedException();
+            return this.dbSet.Include(od => od.Product)
+                             .Include(od => od.Order)
+                             .FirstOrDefault(od => od.Id == id);
         }
 
         public void Update(OrderDetail entity)
         {
-            throw new NotImplementedException();
+            this.dbSet.Update(entity);
+            this.context.SaveChanges();
         }
     }
 }

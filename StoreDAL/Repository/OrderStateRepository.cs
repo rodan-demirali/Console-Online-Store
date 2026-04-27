@@ -2,8 +2,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using StoreDAL.Data;
 using StoreDAL.Entities;
@@ -28,7 +26,8 @@ public class OrderStateRepository : AbstractRepository, IOrderStateRepository
 
     public void Delete(OrderState entity)
     {
-        throw new NotImplementedException();
+        this.dbSet.Remove(entity);
+        this.context.SaveChanges();
     }
 
     public void DeleteById(int id)
@@ -48,7 +47,9 @@ public class OrderStateRepository : AbstractRepository, IOrderStateRepository
 
     public IEnumerable<OrderState> GetAll(int pageNumber, int rowCount)
     {
-        throw new NotImplementedException();
+        return this.dbSet.Skip((pageNumber - 1) * rowCount)
+                         .Take(rowCount)
+                         .ToList();
     }
 
     public OrderState GetById(int id)
@@ -58,6 +59,7 @@ public class OrderStateRepository : AbstractRepository, IOrderStateRepository
 
     public void Update(OrderState entity)
     {
-        throw new NotImplementedException();
+        this.dbSet.Update(entity);
+        this.context.SaveChanges();
     }
 }

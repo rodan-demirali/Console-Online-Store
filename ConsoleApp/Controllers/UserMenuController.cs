@@ -42,19 +42,27 @@ public static class UserMenuController
         var login = Console.ReadLine();
         Console.WriteLine("Password: ");
         var password = Console.ReadLine();
-        if (login == "admin")
+        byte[] bytes = System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(password!));
+        System.Text.StringBuilder builder = new System.Text.StringBuilder();
+        foreach (byte b in bytes)
         {
-            userId = 1;
-            userRole = UserRoles.Administrator;
+            builder.Append(b.ToString("x2", System.Globalization.CultureInfo.InvariantCulture));
         }
 
-        if (login == "user")
-        {
-            userId = 1;
-            userRole = UserRoles.RegistredCustomer;
-        }
+        password = builder.ToString();
 
-        // ToDo
+        var user = context.Users.FirstOrDefault(u => u.Login == login && u.Password == password);
+
+        if (user != null)
+        {
+            userId = user.Id;
+            userRole = (UserRoles)user.RoleId;
+            Console.WriteLine($"Welcome back, {user.Name}!");
+        }
+        else
+        {
+            Console.WriteLine("Invalid login or password.");
+        }
     }
 
     public static void Logout()

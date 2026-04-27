@@ -28,7 +28,6 @@ public class OrderContextMenuHandler : ContextMenuHandler
         int id = int.Parse(Console.ReadLine() !, CultureInfo.InvariantCulture);
         var record = this.readModel();
 
-        // TODO
         this.service.Update(record);
     }
 
@@ -37,7 +36,7 @@ public class OrderContextMenuHandler : ContextMenuHandler
         (ConsoleKey id, string caption, Action action)[] array =
             {
                  (ConsoleKey.V, "View Details", this.GetItemDetails),
-                 (ConsoleKey.V, "Change order status", this.EditItem),
+                 (ConsoleKey.C, "Change order status", this.EditItem),
             };
         return array;
     }

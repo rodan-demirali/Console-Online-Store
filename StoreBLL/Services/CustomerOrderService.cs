@@ -1,42 +1,113 @@
-﻿namespace StoreBLL.Services;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using StoreBLL.Interfaces;
-using StoreBLL.Models;
-using StoreDAL.Data;
-using StoreDAL.Entities;
-using StoreDAL.Interfaces;
-public class CustomerOrderService : ICrud
+﻿namespace StoreBLL.Services
 {
-    public CustomerOrderService(StoreDbContext context)
-    {
-    }
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
+    using StoreBLL.Interfaces;
+    using StoreBLL.Models;
+    using StoreDAL.Data;
+    using StoreDAL.Entities;
+    using StoreDAL.Interfaces;
+    using StoreDAL.Repository;
 
-    public void Add(AbstractModel model)
+    /// <summary>
+    /// Provides services for managing customer orders.
+    /// </summary>
+    public class CustomerOrderService : ICrud
     {
-        throw new NotImplementedException();
-    }
+        private readonly ICustomerOrderRepository repository;
 
-    public void Delete(int modelId)
-    {
-        throw new NotImplementedException();
-    }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CustomerOrderService"/> class.
+        /// </summary>
+        /// <param name="context">The database context used for data access.</param>
+        public CustomerOrderService(StoreDbContext context)
+        {
+            this.repository = new CustomerOrderRepository(context);
+        }
 
-    public IEnumerable<AbstractModel> GetAll()
-    {
-        throw new NotImplementedException();
-    }
+        /// <inheritdoc/>
+        public void Add(AbstractModel model)
+        {
+            var orderModel = (CustomerOrderModel)model;
+            var newOrder = new CustomerOrder(
+                orderModel.Id,
+                orderModel.OperationTime,
+                orderModel.UserId,
+                1);
+            this.repository.Add(newOrder);
+        }
 
-    public AbstractModel GetById(int id)
-    {
-        throw new NotImplementedException();
-    }
+        /// <inheritdoc/>
+        public void Delete(int modelId)
+        {
+            this.repository.DeleteById(modelId);
+        }
 
-    public void Update(AbstractModel model)
-    {
-        throw new NotImplementedException();
+        /// <inheritdoc/>
+        public IEnumerable<AbstractModel> GetAll()
+        {
+            return this.repository.GetAll()
+                .Select(o => new CustomerOrderModel(
+                    o.Id,
+                    o.OperationTime,
+                    o.UserId,
+                    o.OrderStateId)
+                {
+                    StateName = o.State?.StateName ?? string.Empty,
+                });
+        }
+
+        /// <inheritdoc/>
+        public AbstractModel GetById(int id)
+        {
+            var o = this.repository.GetById(id);
+            if (o == null)
+            {
+                throw new InvalidOperationException($"CustomerOrder with ID {id} not found.");
+            }
+
+            return new CustomerOrderModel(
+                o.Id,
+                o.OperationTime,
+                o.UserId,
+                o.OrderStateId)
+            {
+                StateName = o.State?.StateName ?? string.Empty,
+            };
+        }
+
+        /// <inheritdoc/>
+        public void Update(AbstractModel model)
+        {
+            var orderModel = (CustomerOrderModel)model;
+            var existingOrder = this.repository.GetById(orderModel.Id);
+            if (existingOrder == null)
+            {
+                return;
+            }
+
+            int currentState = existingOrder.OrderStateId;
+            int requestedState = orderModel.OrderStateId;
+
+            bool isValidTransition =
+                (currentState == 1 && (requestedState == 2 || requestedState == 3 || requestedState == 4))
+                || (currentState == 4 && requestedState == 5)
+                || (currentState == 5 && requestedState == 6)
+                || (currentState == 6 && requestedState == 7)
+                || (currentState == 7 && requestedState == 8);
+
+            if (isValidTransition)
+            {
+                existingOrder.OrderStateId = requestedState;
+
+                existingOrder.State = null;
+            }
+
+            existingOrder.OperationTime = orderModel.OperationTime;
+            existingOrder.UserId = orderModel.UserId;
+
+            this.repository.Update(existingOrder);
+        }
     }
 }
