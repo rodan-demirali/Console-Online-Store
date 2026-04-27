@@ -7,7 +7,6 @@ using StoreBLL.Interfaces;
 using StoreBLL.Models;
 using StoreDAL.Data;
 using StoreDAL.Entities;
-using StoreDAL.Interfaces;
 using StoreDAL.Repository;
 
 /// <summary>
@@ -15,7 +14,7 @@ using StoreDAL.Repository;
 /// </summary>
 public class UserRoleService : ICrud
 {
-    private readonly IUserRoleRepository repository;
+    private readonly UserRoleRepository repository;
 
     /// <summary>
     /// Initializes a new instance of the <see cref="UserRoleService"/> class.

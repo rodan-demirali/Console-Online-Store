@@ -37,7 +37,7 @@ public class UserService : ICrud
             u.Name,
             u.LastName,
             u.Login,
-            this.HashPassword(u.Password),
+            HashPassword(u.Password),
             u.RoleId));
     }
 
@@ -103,7 +103,7 @@ public class UserService : ICrud
 
         if (!string.IsNullOrEmpty(u.Password) && u.Password != existing.Password)
         {
-            existing.Password = this.HashPassword(u.Password);
+            existing.Password = HashPassword(u.Password);
         }
 
         this.repository.Update(existing);
@@ -114,20 +114,17 @@ public class UserService : ICrud
     /// </summary>
     /// <param name="password">The plain text password to hash.</param>
     /// <returns>The hashed password string.</returns>
-    private string HashPassword(string password)
+    private static string HashPassword(string password)
     {
-        using (SHA256 sha256 = SHA256.Create())
+        byte[] bytes = SHA256.HashData(Encoding.UTF8.GetBytes(password));
+
+        StringBuilder builder = new StringBuilder();
+
+        foreach (byte b in bytes)
         {
-            byte[] bytes = sha256.ComputeHash(Encoding.UTF8.GetBytes(password));
-
-            StringBuilder builder = new StringBuilder();
-
-            foreach (byte b in bytes)
-            {
-                builder.Append(b.ToString("x2", System.Globalization.CultureInfo.InvariantCulture));
-            }
-
-            return builder.ToString();
+            builder.Append(b.ToString("x2", System.Globalization.CultureInfo.InvariantCulture));
         }
+
+        return builder.ToString();
     }
 }

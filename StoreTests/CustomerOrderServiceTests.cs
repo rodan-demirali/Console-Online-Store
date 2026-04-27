@@ -9,17 +9,26 @@ using System.Linq;
 
 namespace StoreTests
 {
+    /// <summary>
+    /// Contains tests for the CustomerOrderService.
+    /// </summary>
     [TestFixture]
     public class CustomerOrderServiceTests
     {
-        // Helper to generate a unique DB name for each test
-        private DbContextOptions<StoreDbContext> GetOptions()
+        /// <summary>
+        /// Helper to generate a unique DB name for each test.
+        /// </summary>
+        /// <returns>The configured database context options.</returns>
+        private static DbContextOptions<StoreDbContext> GetOptions()
         {
             return new DbContextOptionsBuilder<StoreDbContext>()
                 .UseInMemoryDatabase(databaseName: System.Guid.NewGuid().ToString())
                 .Options;
         }
 
+        /// <summary>
+        /// Tests that adding an order forces the state to New Order.
+        /// </summary>
         [Test]
         public void AddOrder_ShouldAlwaysForceStateToNewOrder()
         {
@@ -43,12 +52,15 @@ namespace StoreTests
             }
         }
 
+        /// <summary>
+        /// Tests that a valid transition successfully changes the state.
+        /// </summary>
         [Test]
         public void UpdateOrder_ValidTransition_ShouldChangeState()
         {
             var options = GetOptions();
 
-            // Arrange - Seed the database
+            // Arrange
             using (var context = new StoreDbContext(options, new ReleaseDataFactory()))
             {
                 context.Database.EnsureCreated();
@@ -56,7 +68,7 @@ namespace StoreTests
                 context.SaveChanges();
             }
 
-            // Act - Process the update in a completely fresh context
+            // Act
             using (var context = new StoreDbContext(options, new ReleaseDataFactory()))
             {
                 var service = new CustomerOrderService(context);
@@ -64,7 +76,7 @@ namespace StoreTests
                 service.Update(modelToUpdate);
             }
 
-            // Assert - Read the results in a final, fresh context
+            // Assert
             using (var context = new StoreDbContext(options, new ReleaseDataFactory()))
             {
                 var updatedOrder = context.CustomerOrders.FirstOrDefault(o => o.Id == 1);
@@ -73,6 +85,9 @@ namespace StoreTests
             }
         }
 
+        /// <summary>
+        /// Tests that an invalid transition is blocked and keeps the previous state.
+        /// </summary>
         [Test]
         public void UpdateOrder_InvalidTransition_ShouldKeepPreviousState()
         {

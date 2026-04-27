@@ -35,7 +35,6 @@ public static class ShopController
     {
         var service = new CustomerOrderService(context);
 
-        // FIX: Use the fully qualified namespace path to explicitly tell the compiler which class to use
         var handler = new ConsoleApp.Handlers.ContextMenuHandlers.OrderContextMenuHandler(service, () => InputHelper.ReadCustomerOrderModel());
         var menu = new ContextMenu(handler.GenerateMenuItems, service.GetAll);
 

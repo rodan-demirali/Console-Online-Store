@@ -1,10 +1,12 @@
 ﻿namespace StoreBLL.Services
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Linq;
     using StoreBLL.Interfaces;
     using StoreBLL.Models;
     using StoreDAL.Data;
     using StoreDAL.Entities;
-    using StoreDAL.Interfaces;
     using StoreDAL.Repository;
 
     /// <summary>
@@ -12,7 +14,7 @@
     /// </summary>
     public class OrderDetailService : ICrud
     {
-        private readonly IOrderDetailRepository repository;
+        private readonly OrderDetailRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="OrderDetailService"/> class.

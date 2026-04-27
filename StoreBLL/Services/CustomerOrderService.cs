@@ -7,7 +7,6 @@
     using StoreBLL.Models;
     using StoreDAL.Data;
     using StoreDAL.Entities;
-    using StoreDAL.Interfaces;
     using StoreDAL.Repository;
 
     /// <summary>
@@ -15,7 +14,7 @@
     /// </summary>
     public class CustomerOrderService : ICrud
     {
-        private readonly ICustomerOrderRepository repository;
+        private readonly CustomerOrderRepository repository;
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CustomerOrderService"/> class.
@@ -101,7 +100,7 @@
             {
                 existingOrder.OrderStateId = requestedState;
 
-                existingOrder.State = null;
+                existingOrder.State = null!;
             }
 
             existingOrder.OperationTime = orderModel.OperationTime;

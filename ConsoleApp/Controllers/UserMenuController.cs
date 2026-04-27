@@ -5,6 +5,9 @@ using StoreDAL.Data.InitDataFactory;
 
 namespace ConsoleApp1;
 
+/// <summary>
+/// Defines the roles available for users.
+/// </summary>
 public enum UserRoles
 {
     Guest,
@@ -12,16 +15,18 @@ public enum UserRoles
     RegistredCustomer,
 }
 
+/// <summary>
+/// Controls the user menu, login, and application state.
+/// </summary>
 public static class UserMenuController
 {
     private static readonly Dictionary<UserRoles, Menu> RolesToMenu;
-    private static int userId;
     private static UserRoles userRole;
     private static StoreDbContext context;
 
     static UserMenuController()
     {
-        userId = 0;
+        UserId = 0;
         userRole = UserRoles.Guest;
         RolesToMenu = new Dictionary<UserRoles, Menu>();
         var factory = new StoreDbFactory(new TestDataFactory());
@@ -31,11 +36,22 @@ public static class UserMenuController
         RolesToMenu.Add(UserRoles.Administrator, new AdminMainMenu().Create(context));
     }
 
+    /// <summary>
+    /// Gets the ID of the currently logged-in user.
+    /// </summary>
+    public static int UserId { get; private set; }
+
+    /// <summary>
+    /// Gets the database context.
+    /// </summary>
     public static StoreDbContext Context
     {
         get { return context; }
     }
 
+    /// <summary>
+    /// Handles user login.
+    /// </summary>
     public static void Login()
     {
         Console.WriteLine("Login: ");
@@ -55,7 +71,7 @@ public static class UserMenuController
 
         if (user != null)
         {
-            userId = user.Id;
+            UserId = user.Id;
             userRole = (UserRoles)user.RoleId;
             Console.WriteLine($"Welcome back, {user.Name}!");
         }
@@ -65,19 +81,25 @@ public static class UserMenuController
         }
     }
 
+    /// <summary>
+    /// Handles user logout.
+    /// </summary>
     public static void Logout()
     {
-        userId = 0;
+        UserId = 0;
         userRole = UserRoles.Guest;
     }
 
+    /// <summary>
+    /// Starts the main menu loop.
+    /// </summary>
     public static void Start()
     {
         ConsoleKey resKey;
         bool updateItems = true;
         do
         {
-                resKey = RolesToMenu[userRole].RunOnce(ref updateItems);
+            resKey = RolesToMenu[userRole].RunOnce(ref updateItems);
         }
         while (resKey != ConsoleKey.Escape);
     }

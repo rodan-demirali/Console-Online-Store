@@ -20,9 +20,9 @@ public class ProductModel : AbstractModel
         this.ManufacturerId = manufacturerId;
         this.Description = description;
         this.UnitPrice = price;
-        this.TitleName = string.Empty; // Initialize to a default value
-        this.ManufacturerName = string.Empty; // Initialize to a default value
-        this.CategoryName = string.Empty; // Initialize to a default value
+        this.TitleName = string.Empty;
+        this.ManufacturerName = string.Empty;
+        this.CategoryName = string.Empty;
     }
 
     /// <summary>
