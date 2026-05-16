@@ -15,7 +15,7 @@ You have to develop a .NET console application that will simulate the work of an
 
 A fully functional, enterprise-grade console e-commerce application built with **C#** and **.NET 8**. This project demonstrates a clean **N-Tier Architecture**, robust state management, and strict adherence to modern coding standards.
 
-## 🌟 Key Features
+## Key Features
 
 - **Role-Based Access Control:** Distinct menus and capabilities for Guests, Registered Customers, and Administrators.
 - **Secure Authentication:** Passwords are cryptographically hashed using modern `SHA256.HashData`.
@@ -23,7 +23,7 @@ A fully functional, enterprise-grade console e-commerce application built with *
 - **Relational Database:** Full integration with Entity Framework Core and SQLite for persistent data storage.
 - **100% Quality Score:** Codebase is fully optimized, documented, and passes rigorous SonarQube and StyleCop static analysis with zero code smells.
 
-## 🏗️ Architecture & Tech Stack
+## Architecture & Tech Stack
 
 - **Language:** C# (.NET 8)
 - **Data Access:** Entity Framework Core (EF Core), SQLite
@@ -32,7 +32,7 @@ A fully functional, enterprise-grade console e-commerce application built with *
   - Dependency Injection
 - **Testing:** NUnit (In-Memory Database testing)
 
-## 🚀 How to Run
+## How to Run
 
 1. Clone the repository to your local machine.
 2. Open the solution in Visual Studio or your preferred IDE.
